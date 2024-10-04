@@ -25,6 +25,10 @@
 #![allow(clippy::new_without_default)]
 pub mod aes;
 pub mod arch;
+pub mod bls24479;
+pub mod bls48556;
+pub mod bls48581;
+pub mod bn462;
 pub mod dilithium;
 pub mod gcm;
 pub mod hash256;
@@ -37,4 +41,3 @@ pub mod rand;
 pub mod sha3;
 pub mod share;
 pub mod x509;
-pub mod bn462;
