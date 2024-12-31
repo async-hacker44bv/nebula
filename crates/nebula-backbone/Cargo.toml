@@ -42,8 +42,9 @@ reqwest = { workspace = true, features = ["json"] }
 tower-http = { workspace = true, features = ["cors"] }
 pest.workspace = true
 pest_derive.workspace = true
-nebula-common = { workspace = true }
+nebula-domain = { workspace = true }
 
 [dev-dependencies]
+nebula-domain = { workspace = true, features = ["testing"] }
 mockall = { workspace = true }
 maplit = "1.0.2"
