@@ -2,6 +2,8 @@ use async_trait::async_trait;
 use sea_orm::DbErr;
 use sea_orm_migration::{IntoSchemaManagerConnection, MigrationTrait, MigratorTrait};
 
+use super::AuthMethod;
+
 mod m20241126_001_init_backbone;
 
 pub struct Migrator;
@@ -13,7 +15,25 @@ impl MigratorTrait for Migrator {
     }
 }
 
-pub async fn migrate<'d, D>(db: D) -> Result<(), DbErr>
+#[cfg(test)]
+pub async fn migrate_backbone(_host: &str, _port: u16, _database_name: &str, _auth: &AuthMethod) -> anyhow::Result<()> {
+    use tracing::debug;
+
+    debug!("workspace migration not supported in test environment");
+
+    Ok(())
+}
+
+#[cfg(not(test))]
+pub async fn migrate_backbone(host: &str, port: u16, database_name: &str, auth: &AuthMethod) -> anyhow::Result<()> {
+    let connection = super::connect_to_database(host, port, database_name, auth).await?;
+
+    migrate(connection.as_ref()).await?;
+
+    Ok(())
+}
+
+async fn migrate<'d, D>(db: D) -> Result<(), DbErr>
 where
     D: IntoSchemaManagerConnection<'d>,
 {
